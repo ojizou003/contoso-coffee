@@ -12,10 +12,10 @@
 | 進捗 | Phase | テーマ | 主な対象データ | 身につくスキル |
 |---|---|---|---|---|
 | ✅ | **Phase 0** | 環境確認・データ地図の把握 | `data/MANIFEST.csv`, `00_common` | Jupyter 運用、パス設計、データ規模感の把握 |
-| 🟡 | **Phase 1** | 小売・EC の基礎 EDA とテーブル結合 | `01_retail_ec`, `00_common` | 複数 CSV 結合、時系列・曜日・店舗/商品分析、品質確認 |
-| ⬜ | **Phase 2** | B2B 営業ファネルと人事・勤怠分析 | `03_sales_marketing`, `04_hr_attendance` | ファネル指標（CPA/ROI/転換率）、名寄せ、離職・労務分析 |
-| ⬜ | **Phase 3** | 大規模 IoT・エネルギーの時系列分析 | `02_manufacturing_iot`, `05_facility_energy` | 大容量 CSV 最適化、移動平均・異常検知、`merge_asof` |
-| ⬜ | **Phase 4** | 非構造・半構造データのクレンジング | `06_customer_support`, `07_excel_reports`, `08_app_logs` | 正規表現・テキスト集計、Excel 帳票統合、JSON スキーマ統一 |
+| ✅ | **Phase 1** | 小売・EC の基礎 EDA とテーブル結合 | `01_retail_ec`, `00_common` | 複数 CSV 結合、時系列・曜日・店舗/商品分析、品質確認 |
+| ✅ | **Phase 2** | B2B 営業ファネルと人事・勤怠分析 | `03_sales_marketing`, `04_hr_attendance` | ファネル指標（CPA/ROI/転換率）、名寄せ、離職・労務分析 |
+| ✅ | **Phase 3** | 大規模 IoT・エネルギーの時系列分析 | `02_manufacturing_iot`, `05_facility_energy` | 大容量 CSV 最適化、移動平均・異常検知、`merge_asof` |
+| 🟡 | **Phase 4** | 非構造・半構造データのクレンジング | `06_customer_support`, `07_excel_reports`, `08_app_logs` | 正規表現・テキスト集計、Excel 帳票統合、JSON スキーマ統一 |
 | ⬜ | **Phase 5** | 部門横断「出来事」特定＆外部データ結合 | 全データセット ＋ 気象庁データ等 | 因果の追跡、インパクト試算、再現性あるレポート作成 |
 
 ---
@@ -62,9 +62,9 @@
    - [x] `orders` に `stores` と `calendar` を結合し、**店舗別 × 年月別**、**曜日別（平日 vs 土日祝）**、**時間帯別** の売上推移を可視化する。
    - [x] `stores.csv` の `open_date` / `close_date` と `store_closures.csv` を照らし合わせ、開店・閉店・臨時休業が売上にどう表れているか確認する。
 3. **商品・価格・販促・定期便の分析**
-   - [ ] `order_lines` と `products` を結合し、カテゴリ別売上・粗利（単価 − `unit_cost`）のランキングを作る。
-   - [ ] `product_price_history.csv`（価格改定）と `promotions.csv`（販促施策）の前後で、販売数量や売上がどう変化したか比較する。
-   - [ ] `subscriptions.csv` で定期便の開始・解約トレンド、主な解約理由を集計する。
+   - [x] `order_lines` と `products` を結合し、カテゴリ別売上・粗利（単価 − `unit_cost`）のランキングを作る。
+   - [x] `product_price_history.csv`（価格改定）と `promotions.csv`（販促施策）の前後で、販売数量や売上がどう変化したか比較する。
+   - [x] `subscriptions.csv` で定期便の開始・解約トレンド、主な解約理由を集計する。
 
 ---
 
@@ -79,19 +79,19 @@
 
 ### 学習タスク（営業・マーケティング `03`）
 1. **一気通貫のファネル集計**
-   - [ ] `campaigns` → `ad_spend_daily` → `leads` → `opportunities` → `b2b_orders` を外部キーでつなぐ。
-   - [ ] チャネル別（検索広告・SNS・展示会・ウェビナー等）に **広告費・リード数・CPA・商談化率・受注率・ROI** を算出する（一般消費者の `01/orders` と法人の `03/b2b_orders` は別テーブルである点に注意）。
+   - [x] `campaigns` → `ad_spend_daily` → `leads` → `opportunities` → `b2b_orders` を外部キーでつなぐ。
+   - [x] チャネル別（検索広告・SNS・展示会・ウェビナー等）に **広告費・リード数・CPA・商談化率・受注率・ROI** を算出する（一般消費者の `01/orders` と法人の `03/b2b_orders` は別テーブルである点に注意）。
 2. **プロセス指標と実データのクレンジング**
-   - [ ] リードの初回接触までの時間（`first_contact_at - created_at`）とステータス（受注 / 失注）の関係を調べる。
-   - [ ] `opportunity_stage_history.csv` を使い、どのステージで滞留（`days_in_stage`）や失注が多いかボトルネックを特定する。
-   - [ ] `ad_spend_daily.platform_conversions` と CRM の `leads` 件数のズレを確認する。
-   - [ ] `leads.company_name` の**表記ゆれ（例：株式会社 / (株) / 全角半角 / スペース）** を文字列正規化して名寄せに挑戦する。
+   - [x] リードの初回接触までの時間（`first_contact_at - created_at`）とステータス（受注 / 失注）の関係を調べる。
+   - [x] `opportunity_stage_history.csv` を使い、どのステージで滞留（`days_in_stage`）や失注が多いかボトルネックを特定する。
+   - [x] `ad_spend_daily.platform_conversions` と CRM の `leads` 件数のズレを確認する。
+   - [x] `leads.company_name` の**表記ゆれ（例：株式会社 / (株) / 全角半角 / スペース）** を文字列正規化して名寄せに挑戦する。
 
 ### 学習タスク（人事・勤怠 `04`）
 3. **勤怠・残業・離職の把握**
-   - [ ] `employees` と `departments` を結合し、部署別・店舗別の在籍人数推移と離職率（`resignations.csv`）を計算する。
-   - [ ] `attendance.csv` と `overtime_requests.csv` から月間残業時間の分布を出し、長時間残業や休暇取得状況が退職と関連しているか検証する。
-   - [ ] `resignations.csv` の退職面談コメントの傾向をキーワード集計で確認する。
+   - [x] `employees` と `departments` を結合し、部署別・店舗別の在籍人数推移と離職率（`resignations.csv`）を計算する。
+   - [x] `attendance.csv` と `overtime_requests.csv` から月間残業時間の分布を出し、長時間残業や休暇取得状況が退職と関連しているか検証する。
+   - [x] `resignations.csv` の退職面談コメントの傾向をキーワード集計で確認する。
 
 ---
 
@@ -106,17 +106,17 @@
 
 ### 学習タスク（製造・IoT `02`）
 1. **大容量 CSV の効率的な読み込み**
-   - [ ] 全月を一気に読む前に 1 ヶ月分（例：`sensor_readings_2026-05.csv`）でスキーマとサイズを確認し、`usecols` や `dtype` 指定、`category` 型を活用する。
+   - [x] 全月を一気に読む前に 1 ヶ月分（例：`sensor_readings_2026-05.csv`）でスキーマとサイズを確認し、`usecols` や `dtype` 指定、`category` 型を活用する。
 2. **保全指標と異常の予兆**
-   - [ ] `failure_history.csv` から設備ごとの故障回数・MTBF（平均故障間隔）・MTTR（平均修復時間）を計算する。
-   - [ ] 故障発生日の前後数日間の `sensor_readings` を切り出し、移動平均や標準偏差・しきい値超過から**故障の予兆パターン**が読めるか検証する。
-   - [ ] `production_lots.csv` の検査結果・測定値と設備・時期の関係を調べる。
+   - [x] `failure_history.csv` から設備ごとの故障回数・MTBF（平均故障間隔）・MTTR（平均修復時間）を計算する。
+   - [x] 故障発生日の前後数日間の `sensor_readings` を切り出し、移動平均や標準偏差・しきい値超過から**故障の予兆パターン**が読めるか検証する。
+   - [x] `production_lots.csv` の検査結果・測定値と設備・時期の関係を調べる。
 
 ### 学習タスク（施設・エネルギー `05`）
 3. **気温・稼働・空調設定との関係分析**
-   - [ ] `energy_usage_30min` にある BEMS 外気温と電力・ガス使用量の相関（散布図・回帰）を店舗・工場別に確認する。
-   - [ ] `pd.merge_asof()` を用いて、タイムスタンプが一致しない `hvac_settings_log.csv`（空調設定変更ログ）を `energy_usage_30min` に時系列結合し、設定変更による省エネ・消費変化を確かめる。
-   - [ ] `01` の `orders` を 30 分単位に集計し、店舗 `store_id` = 拠点 `site_id` で結合して「来店客数 × 電力使用量」を比較する。
+   - [x] `energy_usage_30min` にある BEMS 外気温と電力・ガス使用量の相関（散布図・回帰）を店舗・工場別に確認する。
+   - [x] `pd.merge_asof()` を用いて、タイムスタンプが一致しない `hvac_settings_log.csv`（空調設定変更ログ）を `energy_usage_30min` に時系列結合し、設定変更による省エネ・消費変化を確かめる。
+   - [x] `01` の `orders` を 30 分単位に集計し、店舗 `store_id` = 拠点 `site_id` で結合して「来店客数 × 電力使用量」を比較する。
 
 ---
 
@@ -128,9 +128,9 @@
 ### 4-A. カスタマーサポート問い合わせ（`06_customer_support`）
 - 対象：`inquiries.csv`（複数行セルあり） / `inquiries.jsonl`（同内容 9,523 件）
 - やること：
-  - [ ] `received_at` から `first_response_at` / `closed_at` までの対応時間を計算し、`csat_score` との関係を調べる。
-  - [ ] 正規表現（`re`）を使って `body` 本文中の表記ゆれがある**注文番号（例：`EC...`）やロット番号（例：`L...`）** を抽出・補完する。
-  - [ ] キーワード／ルールベースで未分類の `category` を推定し、時期別の急増トピックを特定する。
+  - [x] `received_at` から `first_response_at` / `closed_at` までの対応時間を計算し、`csat_score` との関係を調べる。
+  - [x] 正規表現（`re`）を使って `body` 本文中の表記ゆれがある**注文番号（例：`EC...`）やロット番号（例：`L...`）** を抽出・補完する。
+  - [x] キーワード／ルールベースで未分類の `category` を推定し、時期別の急増トピックを特定する。
 
 ### 4-B. 書式バラバラの Excel 帳票統合（`07_excel_reports`）
 - 対象：8 店舗の日報（`daily_reports/`）・発注書（`purchase_orders/`）、`master/report_stores.csv`, `master/supply_items.csv`
