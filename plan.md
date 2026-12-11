@@ -135,16 +135,16 @@
 ### 4-B. 書式バラバラの Excel 帳票統合（`07_excel_reports`）
 - 対象：8 店舗の日報（`daily_reports/`）・発注書（`purchase_orders/`）、`master/report_stores.csv`, `master/supply_items.csv`
 - やること：
-  - [ ] 全 8 店舗の代表ファイルを 1 つずつ開き、レイアウトの違いを確認する（1 日 1 ファイル、月 1 ブック日別シート、横持ち表、週報、**那覇店のみ Shift_JIS の CSV**、結合セル、開始行ズレなど）。
-  - [ ] 店舗別のパーサー関数を書き、全店舗の日報を 1 つのきれいな縦持ち DataFrame に統合する。
-  - [ ] 統合した日報の売上を `01_retail_ec` の POS データ（`orders`）と店舗・日付で突き合わせ、差異がある日・店舗を見つける。
-  - [ ] 発注書の品名を `master/supply_items.csv` に名寄せする（表記ゆれ対策）。
+  - [x] 全 8 店舗の代表ファイルを 1 つずつ開き、レイアウトの違いを確認する（1 日 1 ファイル、月 1 ブック日別シート、横持ち表、週報、**那覇店のみ Shift_JIS の CSV**、結合セル、開始行ズレなど）。
+  - [x] 店舗別のパーサー関数を書き、全店舗の日報を 1 つのきれいな縦持ち DataFrame に統合する。
+  - [x] 統合した日報の売上を `01_retail_ec` の POS データ（`orders`）と店舗・日付で突き合わせ、差異がある日・店舗を見つける。
+  - [x] 発注書の品名を `master/supply_items.csv` に名寄せする（表記ゆれ対策）。
 
 ### 4-C. アプリ操作ログ（`08_app_logs`）
 - 対象：`app_releases.csv`, `events/app_events_2026-09-01.jsonl` 〜 `2026-10-31.jsonl`（61 ファイル・13.6 万イベント）
 - やること：
-  - [ ] JSON Lines を読み込み、**v5 系（ネスト構造・ISO 8601 時刻）** と **旧アプリ 4.9.3（フラット構造・UNIX エポックミリ秒・`"P001x1,P096x1"` 形式）** の 2 スキーマを 1 つの統一テーブルへ変換する。
-  - [ ] 重複イベントや時刻ズレ（`event_timestamp` vs `received_at`）の有無を確認する。
+  - [x] JSON Lines を読み込み、**v5 系（ネスト構造・ISO 8601 時刻）** と **旧アプリ 4.9.3（フラット構造・UNIX エポックミリ秒・`"P001x1,P096x1"` 形式）** の 2 スキーマを 1 つの統一テーブルへ変換する。
+  - [x] 重複イベントや時刻ズレ（`event_timestamp` vs `received_at`）の有無を確認する。
   - [ ] `app_open` → `view_item` → `add_to_cart` → `begin_checkout` → `purchase` のファネル転換率をバージョン別・`traffic_source` 別に比較する。
   - [ ] `purchase` イベントの `order_id`（旧スキーマ `orderNo`）を `01/orders` と結合し、アプリ購入額と受注データを突合する。
 
