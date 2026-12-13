@@ -9,4 +9,7 @@ wheels/
 # Virtual environments
 .venv
 
+.gitignore
+
 memo.md
+blog.md
